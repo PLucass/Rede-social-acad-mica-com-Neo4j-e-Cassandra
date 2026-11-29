@@ -1,0 +1,18 @@
+services:
+  neo4j:
+    image: neo4j:5
+    container_name: rede-neo4j
+    ports:
+      - "7474:7474"   # navegador web do Neo4j
+      - "7687:7687"   # porta Bolt, usada pelo driver Java
+    environment:
+      NEO4J_AUTH: neo4j/senha12345   # usuario/senha (so para estudo local)
+
+  cassandra:
+    image: cassandra:4.1
+    container_name: rede-cassandra
+    ports:
+      - "9042:9042"   # porta CQL, usada pelo driver Java
+    environment:
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
